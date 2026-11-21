@@ -1,0 +1,17 @@
+*
+!server.js
+!ai-studio.js
+!article-state.js
+!draft-delivery.js
+!draft-sync.js
+!follow-template.js
+!hotspots.js
+!github-trending.js
+!markdown-source.js
+!studio-auth.js
+!public/
+!public/**
+!studio-export.js
+!scripts/
+!scripts/backup.js
+!codex-writer.js

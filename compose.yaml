@@ -1,0 +1,27 @@
+services:
+  studio:
+    build: .
+    environment:
+      RING0_PUBLIC_ORIGIN: https://${STUDIO_DOMAIN:?请设置 STUDIO_DOMAIN}
+      RING0_LISTEN_HOST: 0.0.0.0
+      RING0_ADMIN_HASH: ${RING0_ADMIN_HASH:?请设置管理员密码哈希}
+      RING0_SYNC_TOKEN: ${RING0_SYNC_TOKEN:?请设置本机同步令牌}
+    volumes:
+      - studio-data:/state
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    environment:
+      STUDIO_DOMAIN: ${STUDIO_DOMAIN:?请设置 STUDIO_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+volumes:
+  studio-data:
+  caddy-data:
+  caddy-config:
