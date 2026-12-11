@@ -22,7 +22,7 @@ function composeFollow(original,body){
     footer=footer.replace(/^\s*<section\b[^>]*>(?:\s*<span\b[^>]*>)*\s*往期精选文章回顾[：:]?\s*(?:<\/span>\s*)*<\/section>/i,'').replace(emptySections,'');
   }
   if(/<mp-common-profile\b/i.test(footer))return before+body+footer;
-  const bottom='<section style="margin:16px 16px 8px;">'+accountCard+'</section>';
+  const bottom='<section style="margin:16px 20px 8px;">'+accountCard+'</section>';
   const metadata=footer.search(/<p\b[^>]*>\s*<mp-style-type\b/i);
   return before+body+(metadata<0?footer+bottom:footer.slice(0,metadata)+bottom+footer.slice(metadata));
 }

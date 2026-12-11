@@ -2,7 +2,7 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ArticleRenderer=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
  const base='font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.75;color:#333333;text-align:left;text-indent:0;letter-spacing:1px;overflow-wrap:break-word;';
- const block='margin:8px 16px 16px;';
+ const block='margin:8px 20px 16px;';
  const heading=base+block+'font-size:18px;font-weight:700;color:#3fa080;';
  const subheading=base+block+'font-size:16px;font-weight:700;color:#3fa080;';
  const styles={
