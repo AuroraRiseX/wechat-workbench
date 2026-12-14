@@ -190,7 +190,40 @@ $('#deleteArticle').onclick=async()=>{
  if(!state.articles.some(a=>!a.deletedAt))state.articles.push(blankArticle());
  state.article=state.articles.find(a=>!a.deletedAt);state.activeArticleId=state.article.id;fillArticle();renderArticles();schedule();
 };
-function page(name){if(name==='hotspots')loadHotspotPage();$$('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+name));$$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===name));$('#pageTitle').textContent=({workspace:'写作工作台',topics:'选题灵感',hotspots:'AI 热点',materials:'素材资料',templates:'模板设计',settings:'微信连接'})[name]}
+const pageTitles={workspace:'写作工作台',hotspots:'热点选题',topics:'我的选题',materials:'素材资料',templates:'模板设计',settings:'微信连接'};
+const activePageKey='ring0-active-page';
+let activePage='workspace';
+let hotspotData=null;
+let hotspotLoading=false;
+function readSavedPage(){
+ const fromHash=location.hash.replace(/^#/,'');
+ if(Object.hasOwn(pageTitles,fromHash))return fromHash;
+ try{
+  const saved=localStorage.getItem(activePageKey);
+  if(saved&&Object.hasOwn(pageTitles,saved))return saved;
+ }catch{}
+ return 'workspace';
+}
+function page(name,{deferLoad=false}={}){
+ if(!Object.hasOwn(pageTitles,name))name='workspace';
+ activePage=name;
+ try{localStorage.setItem(activePageKey,name);}catch{}
+ const targetHash='#'+name;
+ if(location.hash!==targetHash){
+  try{history.replaceState(null,'',name==='workspace'?location.pathname+location.search:targetHash);}catch{}
+ }
+ $$('details.drawer[open]').forEach(d=>{d.open=false;});
+ $$('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+name));
+ $$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===name));
+ $('#pageTitle').textContent=pageTitles[name];
+ if(name==='hotspots'&&!deferLoad)loadHotspotPage();
+}
+page(readSavedPage(),{deferLoad:true});
+window.addEventListener('hashchange',()=>{
+ const fromHash=location.hash.replace(/^#/,'');
+ if(Object.hasOwn(pageTitles,fromHash)&&fromHash!==activePage)page(fromHash);
+});
+$('.brand')?.addEventListener('click',e=>{e.preventDefault();page('workspace');});
 $$('.nav').forEach(n=>n.onclick=()=>page(n.dataset.page));$('#connectionBadge').onclick=()=>page('settings');$('#newTemplate').onclick=()=>{$('#templateEdit').value='';$('#templateEdit').dispatchEvent(new Event('change'));$('#templateName').focus()};$('#saveBtn').onclick=saveMarkdown;
 $('#saveMarkdownBtn').onclick=saveMarkdown;
 $('#bindMarkdownSource').onclick=async()=>{
@@ -454,6 +487,7 @@ async function bootWorkspace(){
   $('#saveState').textContent=studioConflict?'有版本冲突':studioCloud?'已连接云端':'已载入本机';
   if(studioCloud)$('#bindMarkdownSource').hidden=true;
   loadFollow();status();
+  if(activePage==='hotspots'&&!hotspotData)loadHotspotPage();
   window.dispatchEvent(new Event('studio:ready'));
   if(studioDirty&&!studioConflict)save().catch(()=>{});
  } catch(error){
@@ -497,14 +531,8 @@ function linkScroll(from,to){
 editorScroll.addEventListener('scroll',()=>linkScroll(editorScroll,phoneScroll),{passive:true});
 phoneScroll.addEventListener('scroll',()=>linkScroll(phoneScroll,editorScroll),{passive:true});
 $('#syncScroll').onchange=()=>linkScroll(editorScroll,phoneScroll);
-const phoneViewport=$('.phone-viewport');
-new ResizeObserver(([entry])=>{
- const width=entry.contentRect.width;
- if(width>0)phoneViewport.style.setProperty('--phone-scale',Math.min(1,(width-8)/402));
-}).observe(phoneViewport);
+// 手机预览缩放（按宽度与可视高度自适应）由 ui.js 负责。
 
-let hotspotData=null;
-let hotspotLoading=false;
 let githubBilingual=false;
 const githubBilingualKey='ring0-github-bilingual';
 try{githubBilingual=localStorage.getItem(githubBilingualKey)==='true';}catch{}

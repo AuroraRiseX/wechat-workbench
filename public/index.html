@@ -1,145 +1,518 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5f1"><title>Ring0 Studio · 稿间</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/studio.css"></head>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Ring0 Studio · 稿间</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2307b25b'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='white' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
 <body>
+
+<!-- ============ 登录 ============ -->
 <section id="studioLogin" class="studio-login" hidden aria-labelledby="studioLoginHeading">
   <div class="studio-login-card">
     <div class="studio-login-brand"><span class="brandmark" aria-hidden="true"><i></i></span><b>Ring0 Studio</b></div>
-    <h1 id="studioLoginHeading">登录写作工作台</h1>
-    <p>打开你的云端稿件和个人写作设置。</p>
+    <h1 id="studioLoginHeading">欢迎回来</h1>
+    <p>登录后继续你的公众号写作。</p>
     <form id="studioLoginForm" class="studio-fields">
       <label for="studioPassword">管理员密码
-        <input id="studioPassword" type="password" autocomplete="current-password" required autofocus>
+        <input id="studioPassword" type="password" autocomplete="current-password" required autofocus placeholder="输入密码">
       </label>
-      <button class="primary" type="submit">进入工作台</button>
+      <button class="primary wide" type="submit">进入工作台</button>
       <p id="studioLoginStatus" class="studio-status" role="status"></p>
     </form>
   </div>
 </section>
-<a class="skip-link" href="#content">跳至正文编辑</a><div class="app" id="studioApp">
-<aside class="rail"><a class="brand" href="/" aria-label="稿间首页"><span class="brandmark" aria-hidden="true"><i></i></span><div><strong>Ring0 Studio</strong><small>稿间 · 科技内容工作台</small></div></a>
-<div class="rail-label">创作空间</div><nav aria-label="主导航"><button class="nav active" data-page="workspace"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5 19 11M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15v5Z"/></svg><span>写作工作台</span></button><button class="nav" data-page="hotspots" type="button"><span class="hotspot-nav-icon" aria-hidden="true">↗</span><span>热点选题</span></button><button class="nav" data-page="topics"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 2H9s0-1-1-2Z"/></svg><span>我的选题</span><em id="topicCount">0</em></button><button class="nav" data-page="materials"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h5l2 3h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z"/></svg><span>素材资料</span><em id="materialCount">0</em></button><button class="nav" data-page="templates"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg><span>模板设计</span></button></nav><div class="rail-divider"></div><nav aria-label="连接设置"><button class="nav" data-page="settings"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>微信连接</span></button></nav><div class="rail-spacer"></div><div class="rail-bottom"><span class="avatar">R</span><div><b id="accountName">我的公众号</b><small>个人创作工作台</small></div><span class="local-dot" aria-hidden="true"></span></div></aside>
-<main><header class="top"><div class="crumb"><span>创作空间</span><span class="crumb-separator">/</span><b id="pageTitle">写作工作台</b></div><div class="topright"><button id="connectionBadge" class="connection-badge" type="button"><i></i><span>检测微信连接</span></button><span class="top-divider"></span><span class="save-state" id="saveState" role="status">正在加载</span><button class="outline" id="saveBtn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg>保存</button><button id="studioLogout" class="outline" type="button" hidden>退出</button></div></header>
-<section id="page-workspace" class="page active" aria-labelledby="workspaceHeading"><div class="page-heading studio-workspace-heading"><div><h1 id="workspaceHeading">写作工作台</h1><p>找一个值得写的角度，用自己的口吻完成文章。</p></div></div>
-<div class="article-library"><div class="library-field current-article"><label for="articleSelect">正在编辑 <span id="articleTotal"></span></label><div class="select-wrap"><select id="articleSelect" aria-label="选择文章"></select></div></div><div class="library-field template-choice"><label for="templateSelect">新文章使用模板</label><div class="select-wrap"><select id="templateSelect"><option value="">空白文章</option></select></div></div><button id="newArticle" class="primary library-create" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新建文章</button><details class="more-menu"><summary aria-label="文章更多操作">···</summary><div class="menu-popover"><button id="studioDownload" type="button">下载 Markdown</button><button id="studioCopyHtml" type="button">复制公众号 HTML</button><button id="clearArticle" type="button">清空当前内容</button><button id="deleteArticle" class="danger" type="button">删除当前文章</button></div></details></div>
-<div class="work-grid"><div class="editor-card"><div class="card-head"><div class="editor-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5 19 11M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15v5Z"/></svg><h2>正文编辑</h2><span class="format-tag">Markdown</span></div><div class="editor-tools"><label class="tool-button upload-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>导入文件夹</span><input id="markdownFolder" type="file" webkitdirectory directory multiple hidden></label><button id="insertMaterial" class="tool-button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h5l2 3h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z"/></svg><span>插入素材</span></button><label class="tool-button upload-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span>插入图片</span><input id="bodyImage" type="file" accept="image/*" multiple hidden></label></div></div>
-<details id="aiStudio" class="studio-ai">
-  <summary class="studio-accordion-summary">
-    <span class="studio-panel-icon" aria-hidden="true">✦</span>
-    <span class="studio-accordion-title"><b>AI 写作</b><small>按你的文风起草，或只改选中的段落</small></span>
-    <span class="studio-chevron" aria-hidden="true"></span>
-  </summary>
-  <div class="studio-ai-content">
-    <section class="studio-fields" aria-label="写作输入">
-      <label for="aiTopic">写什么<input id="aiTopic" maxlength="500" placeholder="例如：这个开源工具适合哪些人？"></label>
-      <label for="aiViewpoint">你想说的观点<textarea id="aiViewpoint" rows="2" placeholder="写下你的判断、经历或希望读者带走什么"></textarea></label>
-      <label for="aiGoal">写作要求 <span class="optional">选填</span><input id="aiGoal" placeholder="例如：先说局限，结尾留一个可操作的建议"></label>
-      <details class="studio-fold">
-        <summary>参考资料</summary>
-        <div class="studio-fields">
-          <label for="aiSources">参考链接<textarea id="aiSources" rows="2" placeholder="每行一个公开链接"></textarea></label>
-          <label for="aiFactNotes">已核实的信息<textarea id="aiFactNotes" rows="2" placeholder="可贴上资料摘录或记录你已确认的事实"></textarea></label>
+
+<a class="skip-link" href="#content">跳至正文编辑</a>
+<div class="app" id="studioApp">
+
+<!-- ============ 侧栏 ============ -->
+<aside class="rail">
+  <a class="brand" href="/" aria-label="稿间首页">
+    <span class="brandmark" aria-hidden="true"><i></i></span>
+    <div><strong>Ring0 Studio</strong><small>稿间 · 公众号工作台</small></div>
+  </a>
+
+  <div class="rail-label">创作</div>
+  <nav aria-label="主导航">
+    <button class="nav active" data-page="workspace" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5 19 11M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15v5Z"/></svg>
+      <span>写作工作台</span>
+    </button>
+    <button class="nav" data-page="hotspots" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+      <span>热点选题</span>
+    </button>
+    <button class="nav" data-page="topics" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 2H9s0-1-1-2Z"/></svg>
+      <span>我的选题</span><em id="topicCount">0</em>
+    </button>
+    <button class="nav" data-page="materials" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h5l2 3h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z"/></svg>
+      <span>素材资料</span><em id="materialCount">0</em>
+    </button>
+    <button class="nav" data-page="templates" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg>
+      <span>模板设计</span>
+    </button>
+  </nav>
+
+  <div class="rail-label">设置</div>
+  <nav aria-label="连接设置">
+    <button class="nav" data-page="settings" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
+      <span>微信连接</span>
+    </button>
+  </nav>
+
+  <div class="rail-spacer"></div>
+  <div class="rail-bottom">
+    <span class="avatar" aria-hidden="true">R</span>
+    <div><b id="accountName">我的公众号</b><small>个人创作者</small></div>
+    <span class="local-dot" aria-hidden="true"></span>
+  </div>
+</aside>
+
+<main>
+<!-- ============ 顶栏 ============ -->
+<header class="top">
+  <div class="crumb"><span>Ring0 Studio</span><span class="crumb-separator">/</span><b id="pageTitle">写作工作台</b></div>
+  <div class="topright">
+    <button id="connectionBadge" class="connection-badge" type="button"><i></i><span>检测微信连接</span></button>
+    <span class="save-state" id="saveState" role="status">正在加载</span>
+    <button class="outline" id="saveBtn" type="button" title="保存（⌘/Ctrl + S）">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg>保存<kbd class="kbd">⌘S</kbd>
+    </button>
+    <button id="studioLogout" class="ghost" type="button" hidden>退出</button>
+  </div>
+</header>
+
+<!-- ============ 写作工作台 ============ -->
+<section id="page-workspace" class="page active" aria-labelledby="workspaceHeading">
+  <h1 id="workspaceHeading" class="sr-only">写作工作台</h1>
+
+  <div class="article-library">
+    <div class="library-field current-article">
+      <label for="articleSelect">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+        正在编辑 <span id="articleTotal"></span>
+      </label>
+      <div class="select-wrap"><select id="articleSelect" aria-label="选择文章"></select></div>
+    </div>
+    <div class="library-field template-choice">
+      <label for="templateSelect">新文章模板</label>
+      <div class="select-wrap"><select id="templateSelect"><option value="">空白文章</option></select></div>
+    </div>
+    <button id="newArticle" class="primary library-create" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新建文章
+    </button>
+    <details class="more-menu">
+      <summary aria-label="文章更多操作" title="更多操作">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+      </summary>
+      <div class="menu-popover">
+        <button id="studioDownload" type="button">下载 Markdown</button>
+        <button id="studioCopyHtml" type="button">复制公众号 HTML</button>
+        <hr>
+        <button id="clearArticle" type="button">清空当前内容</button>
+        <button id="deleteArticle" class="danger" type="button">删除当前文章</button>
+      </div>
+    </details>
+  </div>
+
+  <div class="work-grid">
+    <!-- 编辑区 -->
+    <div class="editor-card">
+      <div class="card-head">
+        <div class="editor-label">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5 19 11M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15v5Z"/></svg>
+          <h2>正文编辑</h2><span class="format-tag">Markdown</span>
+        </div>
+        <div class="head-actions">
+
+          <!-- AI 写作抽屉 -->
+          <details id="aiStudio" class="studio-ai drawer">
+            <summary class="pill-btn pill-ai">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.9L12 16l-1.8-4.6L5.5 9.5l4.7-1.9Z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7Z"/></svg>
+              <span>AI 写作</span>
+            </summary>
+            <div class="studio-ai-content drawer-panel" role="dialog" aria-label="AI 写作">
+              <div class="drawer-head">
+                <span class="studio-panel-icon" aria-hidden="true">✦</span>
+                <div class="studio-accordion-title"><b>AI 写作</b><small>按你的文风起草，或只改选中的段落</small></div>
+                <button type="button" class="icon-btn" data-drawer-close aria-label="关闭 AI 写作">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <div class="drawer-body">
+                <section class="studio-fields drawer-section" aria-label="写作输入">
+                  <label for="aiTopic">写什么<input id="aiTopic" maxlength="500" placeholder="例如：这个开源工具适合哪些人？"></label>
+                  <label for="aiViewpoint">你想说的观点<textarea id="aiViewpoint" rows="3" placeholder="写下你的判断、经历或希望读者带走什么"></textarea></label>
+                  <label for="aiGoal">写作要求 <span class="optional">选填</span><input id="aiGoal" placeholder="例如：先说局限，结尾留一个可操作的建议"></label>
+                  <details class="studio-fold">
+                    <summary>参考资料</summary>
+                    <div class="studio-fields">
+                      <label for="aiSources">参考链接<textarea id="aiSources" rows="2" placeholder="每行一个公开链接"></textarea></label>
+                      <label for="aiFactNotes">已核实的信息<textarea id="aiFactNotes" rows="2" placeholder="可贴上资料摘录或记录你已确认的事实"></textarea></label>
+                    </div>
+                  </details>
+                  <div class="studio-actions"><button class="primary" id="aiGenerate" type="button">✦ 生成初稿</button><button class="outline" id="aiCancel" type="button" hidden>取消任务</button></div>
+                  <p id="aiStatus" class="studio-status" role="status"></p>
+                </section>
+
+                <section id="aiResult" class="studio-result" hidden aria-label="写作候选">
+                  <h3 id="aiCandidateTitle">生成结果</h3>
+                  <div id="aiOutline"></div>
+                  <div class="studio-comparison">
+                    <div><h4>原文</h4><pre id="aiOriginal"></pre></div>
+                    <div><h4>候选</h4><pre id="aiCandidate"></pre></div>
+                  </div>
+                  <div id="aiChecks"></div>
+                  <div class="studio-actions"><button id="aiApply" class="primary" type="button">采用候选</button><button id="aiReject" class="outline" type="button">放弃候选</button></div>
+                </section>
+
+                <details class="studio-fold" id="aiRewritePanel">
+                  <summary>改写选中的段落</summary>
+                  <div class="studio-fields">
+                    <label for="aiRewriteInstruction">怎么改<textarea id="aiRewriteInstruction" rows="2" placeholder="例如：删去套话，保留这个实测结论"></textarea></label>
+                    <button id="aiRewrite" class="outline" type="button">改写选段</button>
+                  </div>
+                </details>
+
+                <details class="studio-fold" id="aiProfile">
+                  <summary>我的文风</summary>
+                  <div class="studio-fields">
+                    <label for="aiSamples">参考样文<textarea id="aiSamples" rows="4" placeholder="粘贴你认可的文章；多篇用单独一行 --- 分隔"></textarea></label>
+                    <label for="aiRules">写作规则<textarea id="aiRules" rows="3" placeholder="你常用的结构和措辞，以及不想出现的表达"></textarea></label>
+                    <div class="studio-actions"><button id="aiAnalyzeStyle" class="outline" type="button">从样文提取文风</button><button id="aiSaveProfile" class="primary" type="button">保存文风</button></div>
+                    <p id="aiProfileStatus" class="studio-status" role="status"></p>
+                  </div>
+                </details>
+
+                <details class="studio-fold" id="aiSettings">
+                  <summary>模型设置</summary>
+                  <div class="studio-fields">
+                    <label for="aiProvider">模型来源<select id="aiProvider"><option value="api">模型 API</option><option id="aiProviderCodex" value="codex" hidden>本机 Codex</option></select></label>
+                    <small id="aiCodexDetails" hidden></small>
+                    <div class="studio-fields" id="aiApiFields">
+                      <label for="aiBaseUrl">接口地址<input id="aiBaseUrl" type="url" placeholder="https://api.openai.com/v1"></label>
+                      <label for="aiModel">模型名称<input id="aiModel" placeholder="填写服务商提供的模型名称"></label>
+                      <label for="aiApiKey">API Key<input id="aiApiKey" type="password" autocomplete="new-password" placeholder="填入新密钥；留空保留现有密钥"></label>
+                    </div>
+                    <div class="studio-field-row">
+                      <label for="aiMaxOutputTokens"><span id="aiOutputLimitLabel">单次输出上限（tokens）</span><input id="aiMaxOutputTokens" type="number" min="256" max="8000"></label>
+                      <label for="aiMaxJobsPerDay">每日任务上限<input id="aiMaxJobsPerDay" type="number" min="1" max="100"></label>
+                    </div>
+                    <div class="studio-actions"><button id="aiSaveSettings" class="outline" type="button">保存模型设置</button><button id="aiTestSettings" class="outline" type="button">测试连接</button></div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </details>
+
+          <!-- 版本与同步抽屉 -->
+          <details id="studioSync" class="studio-sync drawer">
+            <summary class="pill-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+              <span>版本</span>
+            </summary>
+            <div class="drawer-panel" role="dialog" aria-label="稿件同步与版本">
+              <div class="drawer-head">
+                <span class="studio-panel-icon" aria-hidden="true">⇄</span>
+                <div class="studio-accordion-title"><b>稿件同步与版本</b><small id="studioSyncStatus" role="status">等待加载</small></div>
+                <button type="button" class="icon-btn" data-drawer-close aria-label="关闭稿件同步">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <div class="drawer-body studio-fields studio-sync-content">
+                <p id="studioSyncInfo" class="studio-status info-note"></p>
+                <div class="studio-actions"><button id="studioSyncNow" class="outline" type="button">核对最新版本</button><button type="button" class="outline" id="studioCopyArticleId">复制稿件 ID</button></div>
+                <div id="studioSyncConflict" class="studio-result" hidden>
+                  <h3>两份稿件都有改动</h3>
+                  <div class="studio-comparison"><div><h4>本机</h4><pre id="studioSyncLocal"></pre></div><div><h4>云端</h4><pre id="studioSyncCloud"></pre></div></div>
+                  <div class="studio-actions"><button id="studioKeepLocal" class="outline" type="button">采用本机版本</button><button id="studioKeepCloud" class="outline" type="button">采用云端版本</button></div>
+                  <label for="studioSyncMerge">手动合并内容<textarea id="studioSyncMerge" rows="4"></textarea></label>
+                  <button id="studioApplyMerge" class="primary" type="button">保存合并</button>
+                </div>
+                <div class="drawer-section">
+                  <h3 class="drawer-subtitle">历史版本</h3>
+                  <div class="studio-actions version-row"><label for="studioVersions" class="sr-only">历史版本</label><select id="studioVersions"></select><button class="outline" id="studioRestoreVersion" type="button">恢复选中版本</button></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="editor-sheet">
+        <label for="title" class="sr-only">文章标题</label>
+        <input id="title" class="title-input" placeholder="给文章起一个好标题" maxlength="64">
+        <div class="article-meta">
+          <label for="author" class="sr-only">作者</label><input id="author" placeholder="作者">
+          <span aria-hidden="true">·</span>
+          <label for="digest" class="sr-only">摘要</label><input id="digest" placeholder="一句话摘要（选填）">
+        </div>
+
+        <div class="studio-editor-toolbar" role="toolbar" aria-label="正文格式">
+          <div class="tb-group">
+            <button type="button" data-edit="bold" aria-label="加粗" title="加粗"><b>B</b></button>
+            <button type="button" data-edit="heading" aria-label="小标题" title="小标题">H2</button>
+            <button type="button" data-edit="list" aria-label="项目列表" title="项目列表">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".8" fill="currentColor"/><circle cx="4.5" cy="12" r=".8" fill="currentColor"/><circle cx="4.5" cy="18" r=".8" fill="currentColor"/></svg>
+            </button>
+            <button type="button" data-edit="quote" aria-label="引用" title="引用">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.7-1.2C7.8 15 8.5 13.7 8.6 12H7a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Zm8 0h4v4c0 3-1.5 5-4 6l-.7-1.2c1.5-.8 2.2-2.1 2.3-3.8H15a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/></svg>
+            </button>
+          </div>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <div class="tb-group editor-tools">
+            <label class="tool-button upload-label" title="插入图片">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <span>图片</span><input id="bodyImage" type="file" accept="image/*" multiple hidden>
+            </label>
+            <button id="insertMaterial" class="tool-button" type="button" title="从素材库插入">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h5l2 3h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z"/></svg>
+              <span>素材</span>
+            </button>
+            <label class="tool-button upload-label" title="导入包含 Markdown 与图片的文件夹">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+              <span>导入</span><input id="markdownFolder" type="file" webkitdirectory directory multiple hidden>
+            </label>
+          </div>
+          <button type="button" id="studioRewriteSelection" class="studio-rewrite-action">✦ 选段改写</button>
+        </div>
+
+        <div class="editor-hint">
+          <label for="content" class="sr-only">开始写作</label>
+          <label class="follow-toggle switch"><input type="checkbox" id="useFollowTemplate"><span class="switch-track" aria-hidden="true"></span>引导关注模板</label>
+          <span>支持粘贴图片 · 导入 Markdown 自动套用公众号排版</span>
+        </div>
+        <div id="followBefore" class="follow-preview" hidden></div>
+        <textarea id="content" class="writing" spellcheck="false" placeholder="从一个想法开始…&#10;&#10;支持 Markdown，也可以直接粘贴文字和图片。"></textarea>
+        <div id="followAfter" class="follow-preview" hidden></div>
+      </div>
+
+      <div class="editor-foot">
+        <span id="wordCount" class="word-count">0 字</span>
+        <span id="markdownSavedPath" class="markdown-saved-path" aria-live="polite"></span>
+        <button class="ghost" id="bindMarkdownSource" type="button">关联原始 Markdown</button>
+        <button class="outline" id="saveMarkdownBtn" type="button">保存 Markdown</button>
+      </div>
+
+      <details class="cover-settings">
+        <summary>
+          <span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>封面设置
+          </span>
+          <span id="coverSummary" class="cover-summary">待配置</span>
+          <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </summary>
+        <div class="cover-line">
+          <label for="thumb">微信封面素材 ID</label>
+          <input id="thumb" placeholder="上传封面后自动填入，也可粘贴现有素材 ID">
+          <label class="outline upload-label">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>上传封面<input id="coverFile" type="file" accept="image/jpeg,image/png" hidden>
+          </label>
+          <small id="coverStatus">选择 JPG 或 PNG 后可裁为封面比例。</small>
+          <div id="studioCoverTools" class="studio-cover-tools" hidden><img id="studioCoverPreview" alt="封面预览"><button type="button" class="outline" id="studioCropCover">居中裁为 2.35:1</button></div>
         </div>
       </details>
-      <div class="studio-actions"><button class="primary" id="aiGenerate" type="button">生成初稿</button><button class="outline" id="aiCancel" type="button" hidden>取消任务</button></div>
-      <p id="aiStatus" class="studio-status" role="status"></p>
-    </section>
-    <details class="studio-fold" id="aiRewritePanel">
-      <summary>改写选中的段落</summary>
-      <div class="studio-fields">
-        <label for="aiRewriteInstruction">怎么改<textarea id="aiRewriteInstruction" rows="2" placeholder="例如：删去套话，保留这个实测结论"></textarea></label>
-        <button id="aiRewrite" class="outline" type="button">改写选段</button>
-      </div>
-    </details>
-    <section id="aiResult" class="studio-result" hidden aria-label="写作候选">
-      <h3 id="aiCandidateTitle">生成结果</h3>
-      <div id="aiOutline"></div>
-      <div class="studio-comparison">
-        <div><h4>原文</h4><pre id="aiOriginal"></pre></div>
-        <div><h4>候选</h4><pre id="aiCandidate"></pre></div>
-      </div>
-      <div id="aiChecks"></div>
-      <div class="studio-actions"><button id="aiApply" class="primary" type="button">采用候选</button><button id="aiReject" class="outline" type="button">放弃候选</button></div>
-    </section>
-    <details class="studio-fold" id="aiProfile">
-      <summary>我的文风</summary>
-      <div class="studio-fields">
-        <label for="aiSamples">参考样文<textarea id="aiSamples" rows="4" placeholder="粘贴你认可的文章；多篇用单独一行 --- 分隔"></textarea></label>
-        <label for="aiRules">写作规则<textarea id="aiRules" rows="3" placeholder="你常用的结构和措辞，以及不想出现的表达"></textarea></label>
-        <div class="studio-actions"><button id="aiAnalyzeStyle" class="outline" type="button">从样文提取文风</button><button id="aiSaveProfile" class="primary" type="button">保存文风</button></div>
-        <p id="aiProfileStatus" class="studio-status" role="status"></p>
-      </div>
-    </details>
-    <details class="studio-fold" id="aiSettings">
-      <summary>模型设置</summary>
-      <div class="studio-fields">
-        <label for="aiProvider">模型来源<select id="aiProvider"><option value="api">模型 API</option><option id="aiProviderCodex" value="codex" hidden>本机 Codex</option></select></label>
-        <small id="aiCodexDetails" hidden></small>
-        <div class="studio-fields" id="aiApiFields">
-        <label for="aiBaseUrl">接口地址<input id="aiBaseUrl" type="url" placeholder="https://api.openai.com/v1"></label>
-        <label for="aiModel">模型名称<input id="aiModel" placeholder="填写服务商提供的模型名称"></label>
-        <label for="aiApiKey">API Key<input id="aiApiKey" type="password" autocomplete="new-password" placeholder="填入新密钥；留空保留现有密钥"></label>
-        </div>
-        <div class="studio-field-row">
-          <label for="aiMaxOutputTokens"><span id="aiOutputLimitLabel">单次输出上限（tokens）</span><input id="aiMaxOutputTokens" type="number" min="256" max="8000"></label>
-          <label for="aiMaxJobsPerDay">每日任务上限<input id="aiMaxJobsPerDay" type="number" min="1" max="100"></label>
-        </div>
-        <div class="studio-actions"><button id="aiSaveSettings" class="outline" type="button">保存模型设置</button><button id="aiTestSettings" class="outline" type="button">测试连接</button></div>
-      </div>
-    </details>
-  </div>
-</details>
-<div class="editor-sheet"><label for="title" class="sr-only">文章标题</label><input id="title" class="title-input" placeholder="给文章起一个好标题" maxlength="64"><div class="article-meta"><label for="author" class="sr-only">作者</label><input id="author" placeholder="作者"><span>·</span><label for="digest" class="sr-only">摘要</label><input id="digest" placeholder="一句话摘要（选填）"></div><div class="editor-hint"><label for="content">开始写作</label><label class="follow-toggle"><input type="checkbox" id="useFollowTemplate">引导关注模板</label><span>导入 Markdown 自动应用公众号排版</span></div><div id="followBefore" class="follow-preview" hidden></div><div class="studio-editor-toolbar" role="toolbar" aria-label="正文格式">
-  <button type="button" data-edit="bold" aria-label="加粗" title="加粗"><b>B</b></button>
-  <button type="button" data-edit="heading" aria-label="小标题" title="小标题">H2</button>
-  <button type="button" data-edit="list" aria-label="项目列表" title="项目列表">• 列表</button>
-  <button type="button" data-edit="quote" aria-label="引用" title="引用">❝</button>
-  <button type="button" id="studioRewriteSelection" class="studio-rewrite-action">✦ 选段改写</button>
-</div><textarea id="content" class="writing" spellcheck="false" placeholder="从一个想法开始…&#10;&#10;支持 Markdown，也可以直接粘贴文字和图片。"></textarea><div id="followAfter" class="follow-preview" hidden></div></div>
-<div class="editor-foot"><span id="wordCount">0 字</span><span id="markdownSavedPath" class="markdown-saved-path" aria-live="polite"></span><button class="outline" id="bindMarkdownSource" type="button">关联原始 Markdown</button><button class="outline" id="saveMarkdownBtn" type="button">保存 Markdown</button></div><details class="cover-settings"><summary><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg>封面设置</span><span id="coverSummary" class="cover-summary">待配置</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div class="cover-line"><label for="thumb">微信封面素材 ID</label><input id="thumb" placeholder="上传封面后自动填入，也可粘贴现有素材 ID"><label class="outline upload-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>上传封面<input id="coverFile" type="file" accept="image/jpeg,image/png" hidden></label><small id="coverStatus">选择 JPG 或 PNG 后可裁为封面比例。</small><div id="studioCoverTools" class="studio-cover-tools" hidden><img id="studioCoverPreview" alt="封面预览"><button type="button" class="outline" id="studioCropCover">居中裁为 2.35:1</button></div></div></details>
-<details id="studioSync" class="studio-sync">
-  <summary class="studio-accordion-summary">
-    <span class="studio-panel-icon" aria-hidden="true">⇄</span>
-    <span class="studio-accordion-title"><b>稿件同步</b><small id="studioSyncStatus" role="status">等待加载</small></span>
-    <span class="studio-chevron" aria-hidden="true"></span>
-  </summary>
-  <div class="studio-fields studio-sync-content">
-    <p id="studioSyncInfo" class="studio-status"></p>
-    <div class="studio-actions"><button id="studioSyncNow" class="outline" type="button">核对最新版本</button><button type="button" class="outline" id="studioCopyArticleId">复制稿件 ID</button></div>
-    <div id="studioSyncConflict" class="studio-result" hidden>
-      <h3>两份稿件都有改动</h3>
-      <div class="studio-comparison"><div><h4>本机</h4><pre id="studioSyncLocal"></pre></div><div><h4>云端</h4><pre id="studioSyncCloud"></pre></div></div>
-      <div class="studio-actions"><button id="studioKeepLocal" class="outline" type="button">采用本机版本</button><button id="studioKeepCloud" class="outline" type="button">采用云端版本</button></div>
-      <label for="studioSyncMerge">手动合并内容<textarea id="studioSyncMerge" rows="4"></textarea></label>
-      <button id="studioApplyMerge" class="primary" type="button">保存合并</button>
     </div>
-    <details class="studio-fold">
-      <summary>历史版本</summary>
-      <div class="studio-actions"><label for="studioVersions" class="sr-only">历史版本</label><select id="studioVersions"></select><button class="outline" id="studioRestoreVersion" type="button">恢复选中版本</button></div>
-    </details>
+
+    <!-- 预览与发布 -->
+    <aside class="preview-card" aria-label="文章预览与同步">
+      <div class="preview-top">
+        <div class="editor-label">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>
+          <h2>手机预览</h2>
+        </div>
+        <label class="preview-scroll-toggle switch"><input type="checkbox" id="syncScroll" checked><span class="switch-track" aria-hidden="true"></span>同步滚动</label>
+      </div>
+      <div class="phone-viewport">
+        <div class="phone">
+          <div class="phone-bar"><span>9:41</span><span class="phone-island"></span><span class="phone-battery" aria-hidden="true"></span></div>
+          <div class="phone-nav"><span>‹</span><span>公众号文章</span><span>···</span></div>
+          <article class="phone-content">
+            <h2 id="previewTitle">文章标题将在这里显示</h2>
+            <div class="preview-byline"><span id="previewAuthor">作者</span><b id="previewAccount">公众号</b><span>· 刚刚</span></div>
+            <div id="previewBody" class="preview-body"></div>
+          </article>
+        </div>
+      </div>
+      <p class="preview-note">iPhone 16 Pro · 402 × 874</p>
+      <div class="sync-area">
+        <label class="studio-review"><input id="studioReview" type="checkbox">已校对并确认当前版本</label>
+        <button class="primary wide send-btn" id="draftBtn" type="button">同步至微信草稿箱 <span>↗</span></button>
+        <p class="subnote">同步后，可在微信后台继续编辑与发布</p>
+        <div id="publishBox" class="publish-box" hidden>
+          <p><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>草稿已同步 <span id="draftId"></span></p>
+          <button id="publishBtn" class="outline wide" type="button">发布已同步草稿</button>
+          <small>发布不等于向粉丝群发，具体权限以微信为准。</small>
+        </div>
+        <details id="studioDeliveryLog" class="studio-fold"><summary>微信交付记录</summary><div id="studioDeliveryList"></div></details>
+      </div>
+    </aside>
   </div>
-</details></div>
-<aside class="preview-card" aria-label="文章预览与同步"><div class="preview-top"><div class="editor-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><h2>手机预览</h2></div><label class="preview-scroll-toggle"><input type="checkbox" id="syncScroll" checked>同步滚动</label></div><div class="phone-viewport"><div class="phone"><div class="phone-bar"><span>9:41</span><span class="phone-island"></span><span>▰</span></div><div class="phone-nav"><span>‹</span><span>公众号文章</span><span>···</span></div><article class="phone-content"><h2 id="previewTitle">文章标题将在这里显示</h2><div class="preview-byline"><span id="previewAuthor">作者</span><b id="previewAccount">公众号</b><span>· 刚刚</span></div><div id="previewBody" class="preview-body"></div></article></div></div><p class="preview-note">iPhone 16 Pro · 402 × 874</p><div class="sync-area"><label class="studio-review"><input id="studioReview" type="checkbox">已校对并确认当前版本</label><button class="primary wide" id="draftBtn">同步至微信草稿箱 <span>↗</span></button><p class="subnote">同步后，可在微信后台继续编辑与发布</p><div id="publishBox" class="publish-box" hidden><p><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>草稿已同步 <span id="draftId"></span></p><button id="publishBtn" class="outline wide">发布已同步草稿</button><small>发布不等于向粉丝群发，具体权限以微信为准。</small></div><details id="studioDeliveryLog" class="studio-fold"><summary>微信交付记录</summary><div id="studioDeliveryList"></div></details></div></aside></div></section>
+</section>
+
+<!-- ============ 热点选题 ============ -->
 <section id="page-hotspots" class="page" aria-labelledby="hotspotHeading">
-<div class="page-heading"><div><h1 id="hotspotHeading">热点选题</h1><p>近 7 天的 AI 资讯、平台热榜和 GitHub 开源趋势。</p></div><button class="outline" id="refreshHotspots" type="button">刷新热点</button></div>
-<div class="hotspot-controls">
-  <label>分类<select id="hotspotCategory"><option value="">全部</option><option>模型发布</option><option>开源项目</option><option>行业动态</option><option>社区讨论</option><option>平台热榜</option></select></label>
-  <label>平台<select id="hotspotPlatform"><option value="">全部平台</option></select></label>
-  <label id="githubBoardControl" hidden>GitHub 榜单<select id="githubBoard"><option value="weekly">GitStock 周榜</option><option value="archive">14 天 AI 项目榜</option></select></label>
-  <label>排序<select id="hotspotSort"><option value="latest">最近更新</option><option value="popular">平台热度</option></select></label>
-  <label class="hotspot-search">搜索<input id="hotspotQuery" type="search" placeholder="标题、来源或关键词"></label>
-  <button class="outline" id="githubBilingual" type="button" aria-pressed="false" aria-controls="hotspotList" hidden>中英对照</button>
+  <div class="page-heading">
+    <div><div class="section-kicker">TRENDING</div><h1 id="hotspotHeading">热点选题</h1><p>近 7 天的 AI 资讯、平台热榜和 GitHub 开源趋势，一键变成你的下一篇。</p></div>
+    <button class="outline" id="refreshHotspots" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg>刷新热点
+    </button>
+  </div>
+  <div class="hotspot-controls">
+    <label class="hotspot-search">
+      <span class="sr-only">搜索</span>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="hotspotQuery" type="search" placeholder="搜索标题、来源或关键词">
+    </label>
+    <label><span>分类</span><select id="hotspotCategory"><option value="">全部</option><option>模型发布</option><option>开源项目</option><option>行业动态</option><option>社区讨论</option><option>平台热榜</option></select></label>
+    <label><span>平台</span><select id="hotspotPlatform"><option value="">全部平台</option></select></label>
+    <label id="githubBoardControl" hidden><span>榜单</span><select id="githubBoard"><option value="weekly">GitStock 周榜</option><option value="archive">14 天 AI 项目榜</option></select></label>
+    <label><span>排序</span><select id="hotspotSort"><option value="latest">最近更新</option><option value="popular">平台热度</option></select></label>
+    <button class="outline" id="githubBilingual" type="button" aria-pressed="false" aria-controls="hotspotList" hidden>中英对照</button>
+  </div>
+  <div class="hotspot-statusbar">
+    <p id="hotspotStatus" role="status"></p>
+    <p id="githubTrendingStatus" class="hotspot-manual" hidden><a id="githubTrendingLink" href="https://gitstock.org/zh/trending/weekly" target="_blank" rel="noopener noreferrer">GitStock 周榜 ↗</a><span id="githubTrendingNote"></span></p>
+    <p class="hotspot-manual">手动查看：<a href="https://channels.weixin.qq.com/" target="_blank" rel="noopener noreferrer">视频号助手 ↗</a> · <a href="https://mp.dayu.com/" target="_blank" rel="noopener noreferrer">大鱼号 ↗</a></p>
+  </div>
+  <section id="topicSpotlight" aria-label="本次选题建议" hidden>
+    <h2>✦ 本次选题建议</h2>
+    <div id="topicSpotlightList" class="studio-topic-grid"></div>
+  </section>
+  <div id="hotspotList" class="hotspot-list"></div>
+</section>
+
+<!-- ============ 我的选题 ============ -->
+<section id="page-topics" class="page" aria-labelledby="topicsHeading">
+  <div class="page-heading"><div><div class="section-kicker">IDEAS</div><h1 id="topicsHeading">让灵感有处可放</h1><p>先记下一个念头，再把它变成下一篇文章。</p></div></div>
+  <div class="collection">
+    <div class="entry-card">
+      <div class="panel-title"><span class="panel-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><h2>记录新选题</h2></div>
+      <label for="topicTitle">选题名称</label><input id="topicTitle" placeholder="例如：普通人如何建立知识系统">
+      <label for="topicNote">想法与切入点</label><textarea id="topicNote" placeholder="写给谁看？想解决什么问题？从哪里切入？"></textarea>
+      <button id="addTopic" class="primary wide" type="button">保存选题</button>
+    </div>
+    <div class="list-panel">
+      <div class="list-head"><h2>我的选题</h2><span id="topicListCount"></span></div>
+      <div id="topicList" class="item-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 素材资料 ============ -->
+<section id="page-materials" class="page" aria-labelledby="materialsHeading">
+  <div class="page-heading"><div><div class="section-kicker">COLLECTION</div><h1 id="materialsHeading">收集值得留下的内容</h1><p>观点、摘录和资料，在写作时随手取用。</p></div></div>
+  <div class="collection">
+    <div class="entry-card">
+      <div class="panel-title"><span class="panel-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h5l2 3h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z"/></svg></span><h2>添加素材</h2></div>
+      <label for="materialTitle">素材名称</label><input id="materialTitle" placeholder="为这份素材起个名字">
+      <label for="materialContent">内容或笔记</label><textarea id="materialContent" placeholder="记录观点、摘录、事实或你的思考…"></textarea>
+      <label for="materialUrl">原文链接 <span class="optional">选填</span></label><input id="materialUrl" type="url" placeholder="https://">
+      <button id="addMaterial" class="primary wide" type="button">保存素材</button>
+    </div>
+    <div class="list-panel">
+      <div class="list-head"><h2>我的素材</h2><span id="materialListCount"></span></div>
+      <div id="materialList" class="item-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 模板设计 ============ -->
+<section id="page-templates" class="page" aria-labelledby="templatesHeading">
+  <div class="page-heading">
+    <div><div class="section-kicker">TEMPLATES</div><h1 id="templatesHeading">把自己的风格，留成模板</h1><p>保存常用的开头、引导语和二维码，新建文章时直接选用。</p></div>
+    <div class="heading-actions">
+      <button id="importFollowTemplate" class="outline" type="button">回读微信关注模板</button>
+      <button id="newTemplate" class="primary" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新建模板</button>
+    </div>
+  </div>
+  <div class="template-grid">
+    <div class="template-editor entry-card">
+      <div class="template-fields">
+        <label for="templateEdit">选择模板<select id="templateEdit"><option value="">新建模板</option></select></label>
+        <label for="templateName">模板名称<input id="templateName" placeholder="例如：引导关注模板"></label>
+        <label for="templateAuthor">默认作者 <span class="optional">选填</span><input id="templateAuthor" placeholder="每篇文章的默认署名"></label>
+      </div>
+      <div class="template-designer">
+        <h3>添加内容组件</h3>
+        <p>先点选下方输入框，再插入组件。</p>
+        <div class="template-tools"><button type="button" data-template-block="heading">标题</button><button type="button" data-template-block="paragraph">段落</button><button type="button" data-template-block="quote">引导语</button><button type="button" data-template-block="image">二维码 / 图片</button></div>
+      </div>
+      <label for="templateBody">起始内容</label><textarea id="templateBody" placeholder="文章开头的内容，支持 Markdown"></textarea>
+      <label for="templateFooter">文末引导</label><textarea id="templateFooter" placeholder="填写往期精选文章标题或关注引导语"></textarea>
+      <div class="template-image-field">
+        <label class="outline upload-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>选择二维码或名片图片<input id="templateImage" type="file" accept="image/*" hidden></label>
+        <span id="templateImageStatus">未选择图片</span>
+        <button id="templateImageClear" class="text-btn" type="button">移除图片</button>
+      </div>
+      <details class="native-components">
+        <summary>微信原生组件<svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary>
+        <p>账号名片、小程序等交互组件需在同步后到微信草稿编辑器中添加。</p>
+        <div class="template-tools"><button type="button" data-native="公众号名片">公众号名片</button><button type="button" data-native="位置">位置</button><button type="button" data-native="小程序">小程序</button><button type="button" data-native="投票">投票</button><button type="button" data-native="搜索">搜索</button><button type="button" data-native="地理位置">地理位置</button><button type="button" data-native="视频号">视频号</button><button type="button" data-native="问答">问答</button></div>
+      </details>
+      <div class="template-actions"><button id="templateSave" class="primary" type="button">保存当前模板</button><button id="templateDelete" class="text-btn danger" type="button">删除模板</button></div>
+    </div>
+    <div class="template-preview">
+      <div class="panel-title"><span class="panel-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg></span><h2>模板预览</h2></div>
+      <div id="templatePreview" class="preview-body"></div>
+      <p class="preview-note">选择模板新建文章后，可继续自由编辑</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 微信连接 ============ -->
+<section id="page-settings" class="page" aria-labelledby="settingsHeading">
+  <div class="page-heading"><div><div class="section-kicker">WECHAT</div><h1 id="settingsHeading">连接你的公众号</h1><p>检查接口连接状态，安心完成从写作到发文的最后一步。</p></div></div>
+  <div class="connection-layout">
+    <div class="settings-card">
+      <div class="settings-card-head">
+        <div class="settings-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></div>
+        <div><h2>微信公众号</h2><p id="connectionStatus" role="status">正在检查连接状态…</p></div>
+      </div>
+      <div class="connection-details">
+        <div><span>凭证配置</span><b id="credentialState">检测中</b></div>
+        <div><span>微信接口</span><b id="apiState">检测中</b></div>
+        <div><span>草稿箱读取</span><b id="draftAccessState">检测中</b></div>
+        <div><span>最近检测</span><b id="connectionCheckedAt">—</b></div>
+      </div>
+      <div class="settings-actions"><button class="outline" id="checkStatus" type="button">重新检测</button><a href="https://mp.weixin.qq.com/" target="_blank" rel="noopener noreferrer" class="text-link">打开微信公众平台 ↗</a></div>
+      <details class="credentials-panel" id="credentialsPanel">
+        <summary>更新公众号凭证</summary>
+        <form id="credentialsForm" autocomplete="off">
+          <label for="newWechatAppId">AppID <span>不变可留空</span></label>
+          <input id="newWechatAppId" spellcheck="false" placeholder="从微信公众平台复制">
+          <label for="newWechatSecret">AppSecret</label>
+          <input id="newWechatSecret" type="password" autocomplete="new-password" spellcheck="false" required placeholder="填入当前密钥">
+          <button class="primary" id="saveCredentials" type="submit">验证并保存</button>
+          <p id="credentialsResult" role="status"></p>
+        </form>
+      </details>
+    </div>
+    <div class="guide">
+      <h3>连接小提示</h3>
+      <ol>
+        <li><b>凭证</b><p>AppID 和 AppSecret 保存在本机服务端，页面不会显示密钥。</p></li>
+        <li><b>IP 白名单</b><p>微信校验的是接口请求的公网出口 IP。若提示 40164，请把微信返回的 IP 添加到白名单；需长期稳定时，使用固定公网出口。</p></li>
+        <li><b>同步与发布</b><p>先上传封面并同步草稿，再到微信后台预览。发表、群发权限以公众号实际权限为准。</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
 </div>
-<p id="hotspotStatus" role="status"></p>
-<p id="githubTrendingStatus" class="hotspot-manual" hidden><a id="githubTrendingLink" href="https://gitstock.org/zh/trending/weekly" target="_blank" rel="noopener noreferrer">GitStock 周榜 ↗</a><span id="githubTrendingNote"></span></p>
-<p class="hotspot-manual">手动查看：<a href="https://channels.weixin.qq.com/" target="_blank" rel="noopener noreferrer">视频号助手 ↗</a> · <a href="https://mp.dayu.com/" target="_blank" rel="noopener noreferrer">大鱼号 ↗</a></p>
-<section id="topicSpotlight" aria-label="本次选题建议" hidden>
-  <h2>本次选题建议</h2>
-  <div id="topicSpotlightList" class="studio-topic-grid"></div>
-</section>
-<div id="hotspotList" class="hotspot-list"></div>
-</section>
-<section id="page-topics" class="page" aria-labelledby="topicsHeading"><div class="page-heading"><div><div class="section-kicker">IDEAS</div><h1 id="topicsHeading">让灵感有处可放。</h1><p>先记下一个念头，再把它变成下一篇文章。</p></div></div><div class="collection"><div class="entry-card"><div class="panel-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><h2>记录新选题</h2></div><label for="topicTitle">选题名称</label><input id="topicTitle" placeholder="例如：普通人如何建立知识系统"><label for="topicNote">想法与切入点</label><textarea id="topicNote" placeholder="写给谁看？想解决什么问题？从哪里切入？"></textarea><button id="addTopic" class="primary wide">保存选题 <span>＋</span></button></div><div class="list-panel"><div class="list-head"><h2>我的选题</h2><span id="topicListCount"></span></div><div id="topicList" class="item-list"></div></div></div></section>
-<section id="page-materials" class="page" aria-labelledby="materialsHeading"><div class="page-heading"><div><div class="section-kicker">COLLECTION</div><h1 id="materialsHeading">收集值得留下的内容。</h1><p>观点、摘录和资料，在写作时随手取用。</p></div></div><div class="collection"><div class="entry-card"><div class="panel-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h5l2 3h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z"/></svg><h2>添加素材</h2></div><label for="materialTitle">素材名称</label><input id="materialTitle" placeholder="为这份素材起个名字"><label for="materialContent">内容或笔记</label><textarea id="materialContent" placeholder="记录观点、摘录、事实或你的思考…"></textarea><label for="materialUrl">原文链接 <span class="optional">选填</span></label><input id="materialUrl" type="url" placeholder="https://"><button id="addMaterial" class="primary wide">保存素材 <span>＋</span></button></div><div class="list-panel"><div class="list-head"><h2>我的素材</h2><span id="materialListCount"></span></div><div id="materialList" class="item-list"></div></div></div></section>
-<section id="page-templates" class="page" aria-labelledby="templatesHeading"><div class="page-heading"><div><div class="section-kicker">TEMPLATES</div><h1 id="templatesHeading">把自己的风格，留成模板。</h1><p>保存常用的开头、引导语和二维码，新建文章时直接选用。</p></div><button id="importFollowTemplate" class="outline" type="button">回读微信关注模板</button><button id="newTemplate" class="outline"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新建模板</button></div><div class="template-grid"><div class="template-editor entry-card"><div class="template-fields"><label for="templateEdit">选择模板<select id="templateEdit"><option value="">新建模板</option></select></label><label for="templateName">模板名称<input id="templateName" placeholder="例如：引导关注模板"></label><label for="templateAuthor">默认作者 <span class="optional">选填</span><input id="templateAuthor" placeholder="每篇文章的默认署名"></label></div><div class="template-designer"><h3>添加内容组件</h3><p>先选择下方输入框，再插入组件。</p><div class="template-tools"><button type="button" data-template-block="heading">标题</button><button type="button" data-template-block="paragraph">段落</button><button type="button" data-template-block="quote">引导语</button><button type="button" data-template-block="image">二维码 / 图片</button></div></div><label for="templateBody">起始内容</label><textarea id="templateBody" placeholder="文章开头的内容，支持 Markdown"></textarea><label for="templateFooter">文末引导</label><textarea id="templateFooter" placeholder="填写往期精选文章标题或关注引导语"></textarea><div class="template-image-field"><label class="outline upload-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg>选择二维码或名片图片<input id="templateImage" type="file" accept="image/*" hidden></label><span id="templateImageStatus">未选择图片</span><button id="templateImageClear" class="text-btn" type="button">移除图片</button></div><details class="native-components"><summary>微信原生组件<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><p>账号名片、小程序等交互组件需在同步后到微信草稿编辑器中添加。</p><div class="template-tools"><button type="button" data-native="公众号名片">公众号名片</button><button type="button" data-native="位置">位置</button><button type="button" data-native="小程序">小程序</button><button type="button" data-native="投票">投票</button><button type="button" data-native="搜索">搜索</button><button type="button" data-native="地理位置">地理位置</button><button type="button" data-native="视频号">视频号</button><button type="button" data-native="问答">问答</button></div></details><div class="template-actions"><button id="templateSave" class="primary" type="button">保存当前模板</button><button id="templateDelete" class="text-btn danger" type="button">删除模板</button></div></div><div class="template-preview"><div class="panel-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg><h2>模板预览</h2></div><div id="templatePreview" class="preview-body"></div><p class="preview-note">选择模板新建文章后，可继续自由编辑</p></div></div></section>
-<section id="page-settings" class="page" aria-labelledby="settingsHeading"><div class="page-heading"><div><div class="section-kicker">WECHAT</div><h1 id="settingsHeading">连接你的公众号。</h1><p>检查接口连接状态，安心完成从写作到发文的最后一步。</p></div></div><div class="connection-layout"><div class="settings-card"><div class="settings-card-head"><div class="settings-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></div><div><h2>微信公众号</h2><p id="connectionStatus" role="status">正在检查连接状态…</p></div></div><div class="connection-details"><div><span>凭证配置</span><b id="credentialState">检测中</b></div><div><span>微信接口</span><b id="apiState">检测中</b></div><div><span>草稿箱读取</span><b id="draftAccessState">检测中</b></div><div><span>最近检测</span><b id="connectionCheckedAt">—</b></div></div><div class="settings-actions"><button class="outline" id="checkStatus">重新检测</button><a href="https://mp.weixin.qq.com/" target="_blank" rel="noopener noreferrer" class="text-link">打开微信公众平台 ↗</a></div><details class="credentials-panel" id="credentialsPanel"><summary>更新公众号凭证</summary><form id="credentialsForm" autocomplete="off"><label for="newWechatAppId">AppID <span>不变可留空</span></label><input id="newWechatAppId" spellcheck="false" placeholder="从微信公众平台复制"><label for="newWechatSecret">AppSecret</label><input id="newWechatSecret" type="password" autocomplete="new-password" spellcheck="false" required placeholder="填入当前密钥"><button class="outline" id="saveCredentials" type="submit">验证并保存</button><p id="credentialsResult" role="status"></p></form></details></div><div class="guide"><h3>连接小提示</h3><ol><li><b>凭证</b><p>AppID 和 AppSecret 保存在本机服务端，页面不会显示密钥。</p></li><li><b>IP 白名单</b><p>微信校验的是接口请求的公网出口 IP。若提示 40164，请把微信返回的 IP 添加到白名单；需长期稳定时，使用固定公网出口。</p></li><li><b>同步与发布</b><p>先上传封面并同步草稿，再到微信后台预览。发表、群发权限以公众号实际权限为准。</p></li></ol></div></div></section>
-</main></div><div id="toast" role="status"></div><script src="/article-renderer.js"></script><script src="/app.js"></script><script src="/studio.js"></script></body></html>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<div id="toast" role="status"></div>
+<script src="/article-renderer.js"></script>
+<script src="/app.js"></script>
+<script src="/studio.js"></script>
+<script src="/ui.js"></script>
+</body>
+</html>
